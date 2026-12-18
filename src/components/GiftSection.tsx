@@ -158,75 +158,65 @@ export function GiftSection({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ul className="soft-card divide-y divide-[#E5E7EB] overflow-hidden rounded-[20px]">
           {profile.gifts.map((gift) => (
-            <article
+            <li
               key={gift.id}
-              className="soft-card soft-card-hover flex h-full flex-col overflow-hidden rounded-[18px]"
+              className="flex flex-col gap-3 p-4 transition-colors hover:bg-[#F9FAFB] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5"
             >
-              {/* Image or clean tinted icon header */}
-              <div
-                className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden"
-                style={{ backgroundColor: 'var(--accent-soft)' }}
-              >
-                {gift.imageUrl ? (
-                  <img
-                    src={gift.imageUrl}
-                    alt={gift.name}
-                    className="h-full w-full object-cover transition duration-300"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/85 shadow-sm"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    <Gift className="h-7 w-7" />
-                  </div>
-                )}
+              {/* Esquerda: ícone discreto + texto */}
+              <div className="flex min-w-0 items-start gap-3.5">
+                <div
+                  className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                  style={{
+                    backgroundColor: 'var(--accent-soft)',
+                    color: 'var(--accent)',
+                  }}
+                >
+                  <Gift className="h-5 w-5" />
+                </div>
 
-                {gift.priceRange && (
-                  <div className="absolute right-3 top-3">
-                    <span className="inline-flex items-center rounded-full bg-white/92 px-2.5 py-1 text-[11px] font-semibold text-[#1F2937] shadow-xs backdrop-blur-xs">
-                      {gift.priceRange}
-                    </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm font-semibold text-[#1F2937] sm:text-base">
+                      {gift.name}
+                    </h3>
+                    {gift.priceRange && (
+                      <span className="inline-flex items-center rounded-full bg-[#F3F4F6] px-2.5 py-0.5 text-[11px] font-medium text-[#4B5563]">
+                        {gift.priceRange}
+                      </span>
+                    )}
                   </div>
-                )}
+
+                  {gift.description && (
+                    <p className="mt-0.5 text-sm leading-relaxed text-[#6B7280]">
+                      {gift.description}
+                    </p>
+                  )}
+                </div>
               </div>
 
-              {/* Card Body */}
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <h3 className="text-base font-semibold leading-snug text-[#1F2937]">
-                  {gift.name}
-                </h3>
-                {gift.description && (
-                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-[#6B7280]">
-                    {gift.description}
-                  </p>
-                )}
-
-                {gift.storeUrl && (
-                  <div className="mt-4 pt-1">
-                    <a
-                      href={ensureHttpUrl(gift.storeUrl)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="accent-transition inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-semibold"
-                      style={{
-                        backgroundColor: 'var(--accent-soft)',
-                        borderColor: 'var(--accent-border)',
-                        color: 'var(--accent-text)',
-                      }}
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Ver sugestão em loja
-                    </a>
-                  </div>
-                )}
-              </div>
-            </article>
+              {/* Direita: botão de link (se houver) */}
+              {gift.storeUrl && (
+                <a
+                  href={ensureHttpUrl(gift.storeUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="accent-transition inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold sm:text-sm"
+                  style={{
+                    backgroundColor: 'var(--accent-soft)',
+                    borderColor: 'var(--accent-border)',
+                    color: 'var(--accent-text)',
+                  }}
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Ver na loja
+                </a>
+              )}
+            </li>
           ))}
-        </div>
+        </ul>
+
       )}
     </section>
   );
